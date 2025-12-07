@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRM Parceiro | FortisCred</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Local overrides for CRM specific layout needs not covered by main styles */
+        .crm-wrap {
+            background: radial-gradient(circle at top left, rgba(255, 106, 0, 0.05), transparent 40%);
+            min-height: 100vh;
+        }
+
+        .toolbar {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="crm-wrap">
+        <header class="site-header">
+            <div class="container header-wrap">
+                <div class="logo">FortisCred<span> CRM</span></div>
+                <nav class="nav" style="display:flex; gap:8px; align-items:center;">
+                    <a href="index.html" class="btn btn-outline"
+                        style="height: 36px; padding: 0 16px; font-size: 13px;">&larr; Voltar ao site</a>
+                    <button id="logout" class="btn btn-outline" style="height: 36px; padding: 0 16px; font-size: 13px;">Sair</button>
+                </nav>
+            </div>
+        </header>
+        <section class="crm">
+            <div class="container">
+                <h1 style="margin-bottom:24px; font-size:28px;">Área do Parceiro</h1>
+                <div class="toolbar">
+                    <div class="filters">
+                        <div class="pill active" data-status="todos">Todos</div>
+                        <div class="pill" data-status="novo">Novos</div>
+                        <div class="pill" data-status="contactado">Em Aberto</div>
+                        <div class="pill" data-status="fechado">Fechados</div>
+                    </div>
+                    <div class="search">
+                        <input type="text" id="search" placeholder="Buscar por cliente...">
+                        <button id="export" class="btn btn-primary" style="height: 48px;">Exportar</button>
+                    </div>
+                </div>
+                <div class="table-responsive"
+                    style="overflow-x:auto; border-radius: 16px; border: 1px solid var(--border);">
+                    <table class="table" id="leads-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Contato</th>
+                                <th>Email</th>
+                                <th>Interesse</th>
+                                <th>Status</th>
+                                <th>Comentário</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="meta" id="summary" style="margin-top: 16px; color: var(--text-secondary); font-size: 13px;">
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="crm.js?v=2"></script>
+    <script>
+        (function(){
+            var btn = document.getElementById('logout');
+            if(btn){
+                btn.addEventListener('click', function(){
+                    fetch('/api/logout', { method:'POST' }).then(function(){
+                        window.location.href = '/login.html';
+                    }).catch(function(){
+                        window.location.href = '/login.html';
+                    })
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
