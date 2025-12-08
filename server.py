@@ -302,7 +302,9 @@ class Handler(SimpleHTTPRequestHandler):
 
 def run():
     init_db()
-    server = HTTPServer(('0.0.0.0', 8000), Handler)
+    port = int(os.environ.get('PORT', 8000))
+    server = HTTPServer(('0.0.0.0', port), Handler)
+    print(f"Servidor rodando na porta {port}")
     server.serve_forever()
 
 if __name__ == '__main__':
