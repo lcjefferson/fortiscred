@@ -2,6 +2,7 @@ import json
 import sqlite3
 import hashlib
 import secrets
+import os
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse
 
